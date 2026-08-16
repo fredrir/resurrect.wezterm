@@ -18,6 +18,7 @@ local function init()
 	pub.window_state = require("resurrect.window_state")
 	pub.tab_state = require("resurrect.tab_state")
 	pub.pane_tree = require("resurrect.pane_tree")
+	pub.dmux = require("resurrect.dmux")
 	pub.fuzzy_loader = require("resurrect.fuzzy_loader")
 	pub.state_manager = require("resurrect.state_manager")
 end

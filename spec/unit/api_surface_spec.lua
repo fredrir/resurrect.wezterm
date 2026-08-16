@@ -42,6 +42,12 @@ describe("public API surface (README contract)", function()
 			add_safe_restore_processes = "function",
 			set_safe_restore_processes = "function",
 		},
+		["resurrect.dmux"] = {
+			build_manifest = "function",
+			flatten_manifest = "function",
+			prepare_restore = "function",
+			execute_restore_node = "function",
+		},
 		["resurrect.fuzzy_loader"] = {
 			fuzzy_load = "function",
 			restore_action = "function",
@@ -68,6 +74,7 @@ describe("public API surface (README contract)", function()
 		assert.are.equal("function", type(resurrect.workspace_state.restore_workspace))
 		assert.are.equal("function", type(resurrect.window_state.save_window_action))
 		assert.are.equal("function", type(resurrect.pane_tree.default_on_pane_restore))
+		assert.are.equal("function", type(resurrect.dmux.build_manifest))
 		-- Back-compat alias (not itself referenced in the README): must keep working
 		-- since this was the documented location before the pane_tree.lua move.
 		assert.are.equal("function", type(resurrect.tab_state.default_on_pane_restore))

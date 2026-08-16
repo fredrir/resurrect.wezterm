@@ -15,6 +15,7 @@ Resurrect your terminal environment!⚰️ A plugin to save the state of your wi
     - [Migrating state files manually (optional)](#migrating-state-files-manually-optional)
   - [Advanced Setup](#advanced-setup)
     - [Resurrecting on startup](#resurrecting-on-startup)
+    - [Managed dmux recovery](#managed-dmux-recovery)
     - [Creating a workspace](#creating-a-workspace)
     - [Saving state](#saving-state)
     - [Restoring state](#restoring-state)
@@ -183,6 +184,24 @@ wezterm.on("gui-startup", resurrect.state_manager.resurrect_on_gui_startup)
 This reads the current state file written by `periodic_save` and `event_driven_save`
 whenever `save_workspaces = true`. `setup()` wires this up automatically — only add
 it manually if you are not using `setup()`.
+
+### Managed dmux recovery
+
+`resurrect.dmux` is an owner-service integration surface for fenced, journaled cold
+recovery. It is not a replacement for the GUI/manual restore APIs above, and ordinary
+user configuration should not call it directly.
+
+- `build_manifest(opts)` captures an all-or-nothing manifest from owner-domain panes.
+- `flatten_manifest(manifest)` produces deterministic, journal-addressable recovery nodes.
+- `prepare_restore(nodes, context)` validates the complete plan and creates a
+  generation-local restore context.
+- `execute_restore_node(node, context)` performs exactly one already-journaled native
+  restore step using the coordinator-supplied bootstrap command.
+
+The owner must hold the corresponding dmux snapshot or recovery fence. Use a fresh
+context for every recovery generation; reusing one across generations can mix native
+object identities. These functions do not acquire leases, publish manifests, select a
+GUI workspace, or authorize an unfenced restore themselves.
 
 ### Creating a workspace
 

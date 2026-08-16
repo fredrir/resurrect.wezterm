@@ -26,6 +26,8 @@ plugin/
     tab_state.lua            get_tab_state(), restore_tab(), save_tab_action()
     pane_tree.lua            binary-tree representation of pane splits; fold/map;
                              default_on_pane_restore() + safe-restore-process allowlist
+    dmux.lua                 owner-only fenced recovery manifest capture, deterministic
+                             node flattening, generation preparation, and one-node restore
     restore_baseline.lua     per-pane replayed-text registry + settle-snapshot idle
                              check, so saves don't re-capture (and grow) idle restored panes
     utils.lua                platform detection, string helpers, ensure_folder_exists
@@ -131,6 +133,8 @@ Current unit specs:
   matrix flagged as a breaking change in README.
 - `periodic_save_spec.lua` — the documented 15-minute default; workspace always saves;
   windows/tabs only save when `user_named = true` is present in their state file.
+- `dmux_spec.lua` — owner-domain-only manifest capture, deterministic recovery-node plans,
+  generation-local preparation, and idempotent one-node execution.
 
 Run a single file with `busted spec/unit/save_state_spec.lua`.
 
