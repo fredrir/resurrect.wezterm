@@ -64,6 +64,19 @@ describe("resurrect.setup(config) — minimal user config", function()
 		assert.is_true(found, "gui-startup event handler was not registered")
 	end)
 
+	it("does not register gui-startup when startup_restore=false", function()
+		local resurrect, rec = make_resurrect()
+		resurrect.setup({ keys = {} }, { startup_restore = false })
+		local found = false
+		for _, call in ipairs(rec.calls) do
+			if call.name == "on" and call.event == "gui-startup" then
+				found = true
+				break
+			end
+		end
+		assert.is_false(found, "gui-startup handler was registered despite startup_restore=false")
+	end)
+
 	it("schedules periodic_save via wezterm.time.call_after", function()
 		local resurrect, rec = make_resurrect()
 		resurrect.setup({ keys = {} })

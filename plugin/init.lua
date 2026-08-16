@@ -39,10 +39,14 @@ init()
 ---   save_on_focus_loss = true   -- also save immediately when a window loses OS focus (e.g. alt-tab away)
 ---   keybindings        = true   -- add Alt+W/R/Shift+W/Shift+T bindings
 ---   status_bar         = true   -- show save time + tab titles in right status
+---   startup_restore    = true   -- restore the last workspace on gui-startup;
+---                                  set false for attach-only GUIs whose mux
+---                                  is owned by an external service (restore
+---                                  would race the already-populated server)
 ---   safe_restore_processes = { add = {...} } or { replace = {...} } -- extend/replace
 ---                                the allowlist of processes relaunched on restore
 ---
----@alias setup_opts {periodic_interval: integer?, restore_delay: integer?, save_workspaces: boolean?, save_windows: boolean?, save_tabs: boolean?, save_on_focus_loss: boolean?, keybindings: boolean?, status_bar: boolean?, safe_restore_processes: {add: string[]?, replace: string[]?}?}
+---@alias setup_opts {periodic_interval: integer?, restore_delay: integer?, save_workspaces: boolean?, save_windows: boolean?, save_tabs: boolean?, save_on_focus_loss: boolean?, keybindings: boolean?, status_bar: boolean?, startup_restore: boolean?, safe_restore_processes: {add: string[]?, replace: string[]?}?}
 
 ---@param config table wezterm config_builder object
 ---@param opts? setup_opts optional overrides
@@ -83,8 +87,13 @@ function pub.setup(config, opts)
 		end
 	end
 
-	-- Restore workspace on startup
-	wezterm.on("gui-startup", pub.state_manager.resurrect_on_gui_startup)
+	-- Restore workspace on startup. Opt out with startup_restore = false:
+	-- a GUI that only attaches to an externally managed mux server must not
+	-- restore state into it on gui-startup (the server's own lifecycle owns
+	-- cold recovery). Default preserves the historical behavior.
+	if opts.startup_restore ~= false then
+		wezterm.on("gui-startup", pub.state_manager.resurrect_on_gui_startup)
+	end
 
 	-- Status bar: show save time + tab titles
 	if opts.status_bar ~= false then

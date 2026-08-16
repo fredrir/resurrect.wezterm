@@ -83,6 +83,9 @@ resurrect.setup(config, {
   save_on_focus_loss = true, -- also save immediately on alt-tab away
   keybindings       = true,  -- set false to define your own (see below)
   status_bar        = true,  -- show last save time and tab titles in the right status bar
+  startup_restore   = true,  -- restore the last workspace on gui-startup; set false for
+                             -- attach-only GUIs backed by an externally managed mux server
+
   safe_restore_processes = nil, -- { add = {...} } or { replace = {...} }, see below
 })
 ```
